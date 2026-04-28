@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASS LMS – Login & Sign Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0a2463;
+    --blue: #1e5faf;
+    --sky: #3a86d4;
+    --light: #d6e8f7;
+    --white: #ffffff;
+    --off: #f4f7fc;
+    --g200: #dde5f0;
+    --g400: #94a8c4;
+    --g600: #4a637f;
+    --g800: #1e2e42;
+    --success: #22a877;
+    --danger: #d94f4f;
+    --warning: #e99b2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── LEFT PANEL ── */
+  .left-panel {
+    width: 52%;
+    background:
+      linear-gradient(160deg, rgba(10,36,99,0.52) 0%, rgba(30,95,175,0.52) 55%, rgba(14,58,128,0.58) 90%),
+      url('sanvicente.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle vi gnette overlay for depth */
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(10,36,99,0.2) 0%, rgba(10,36,99,0.55) 100%);
+    pointer-events: none;
+  }
+
+  /* Decorative ring - top right */
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    top: -100px; right: -140px;
+    pointer-events: none;
+  }
+
+  /* Soft light accent orb */
+  .deco-circle-3 {
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(58,134,212,0.12);
+    filter: blur(60px);
+    bottom: 80px; right: -60px;
+    pointer-events: none;
+  }
+
+  /* Grid dots - more subtle on photo */
+  .dot-grid {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .left-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative; z-index: 1;
+  }
+  .logo-box {
+    width: 60px; height: 60px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px dashed rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; color: rgba(255,255,255,0.45);
+    text-align: center; line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .left-title {
+    font-family: 'Fraunces', serif;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .left-title .big { font-size: 40px; font-weight: 600; }
+  .left-title .small { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.6); letter-spacing: .5px; }
+
+  .left-hero {
+    position: relative; z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 20px;
+  }
+  .left-hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .left-hero h1 em {
+    font-style: italic;
+    color: #7eb8f7;
+  }
+  .left-hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 36px;
+  }
+
+  .feature-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .feature-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: rgba(255,255,255,0.85);
+    font-size: 13.5px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    animation: fadeSlideIn .6s ease both;
+  }
+  .feature-pill:nth-child(1) { animation-delay: .1s; }
+  .feature-pill:nth-child(2) { animation-delay: .2s; }
+  .feature-pill:nth-child(3) { animation-delay: .3s; }
+  .feature-pill:nth-child(4) { animation-delay: .4s; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .pill-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: #7eb8f7;
+    flex-shrink: 0;
+  }
+
+  .left-footer {
+    position: relative; z-index: 1;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel {
+    flex: 1;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 48px;
+    position: relative;
+    overflow-y: auto;
+  }
+
+  .auth-container {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* PAGE SWITCHER */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── FORM STYLES ── */
+  .auth-header { margin-bottom: 32px; }
+  .auth-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .auth-header p {
+    font-size: 14px; color: var(--g600); line-height: 1.6;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .form-label {
+    display: block;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .6px;
+    color: var(--g600); margin-bottom: 7px;
+  }
+  .input-wrap {
+    position: relative;
+  }
+  .input-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--g400); font-size: 14px; pointer-events: none;
+    transition: color .2s;
+  }
+  .form-control {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    border: 1.5px solid var(--g200);
+    border-radius: 11px;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--g800);
+    background: var(--off);
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .form-control:focus {
+    border-color: var(--sky);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(58,134,212,0.12);
+  }
+  .form-control:focus + .input-focus-label,
+  .input-wrap:focus-within .input-icon { color: var(--blue); }
+  .form-control.error { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(217,79,79,0.1); }
+  .form-control.success { border-color: var(--success); }
+
+  /* Eye toggle */
+  .eye-toggle {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--g400); font-size: 14px;
+    transition: color .2s;
+  }
+  .eye-toggle:hover { color: var(--navy); }
+
+  /* No icon inputs */
+  .form-control.no-icon { padding-left: 14px; }
+
+  /* Error text */
+  .err-text {
+    font-size: 11.5px; color: var(--danger); margin-top: 5px;
+    display: none; align-items: center; gap: 4px;
+  }
+  .err-text.show { display: flex; }
+
+  /* Role selector */
+  .role-selector {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 18px;
+  }
+  .role-card {
+    border: 1.5px solid var(--g200);
+    border-radius: 11px;
+    padding: 14px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .2s;
+    background: var(--off);
+  }
+  .role-card:hover { border-color: var(--sky); background: #f0f7ff; }
+  .role-card.selected { border-color: var(--navy); background: #eef4ff; }
+  .role-card i { font-size: 20px; color: var(--g400); margin-bottom: 6px; display: block; transition: color .2s; }
+  .role-card.selected i { color: var(--navy); }
+  .role-card span { font-size: 12.5px; font-weight: 600; color: var(--g600); transition: color .2s; }
+  .role-card.selected span { color: var(--navy); }
+
+  /* Forgot password */
+  .forgot-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .checkbox-wrap {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+  }
+  .checkbox-wrap input[type="checkbox"] { accent-color: var(--navy); width: 15px; height: 15px; }
+  .checkbox-wrap span { font-size: 13px; color: var(--g600); }
+  .link-btn { font-size: 13px; color: var(--blue); font-weight: 600; background: none; border: none; cursor: pointer; transition: color .2s; }
+  .link-btn:hover { color: var(--navy); }
+
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    color: #fff;
+    border: none; border-radius: 11px;
+    font-size: 15px; font-weight: 700;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(10,36,99,0.25);
+    margin-bottom: 22px;
+  }
+  .btn-submit:hover { background: var(--blue); box-shadow: 0 6px 20px rgba(10,36,99,0.3); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit.loading { pointer-events: none; opacity: .75; }
+
+  /* Divider */
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--g200);
+  }
+  .divider span { font-size: 12px; color: var(--g400); white-space: nowrap; }
+
+  /* Switch page */
+  .switch-page {
+    text-align: center;
+    font-size: 13.5px; color: var(--g600);
+  }
+
+  /* Password strength */
+  .strength-bar {
+    display: flex; gap: 4px; margin-top: 8px;
+  }
+  .strength-seg {
+    height: 4px; flex: 1; border-radius: 99px;
+    background: var(--g200); transition: background .3s;
+  }
+  .strength-label { font-size: 11px; color: var(--g400); margin-top: 4px; }
+
+  /* Success state */
+  .success-screen {
+    text-align: center; padding: 20px 0;
+  }
+  .success-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #dcfce7; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: var(--success);
+    margin: 0 auto 20px;
+    animation: popIn .4s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* Form row */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Steps indicator for signup */
+  .steps {
+    display: flex; gap: 8px; margin-bottom: 28px;
+  }
+  .step {
+    height: 4px; flex: 1; border-radius: 99px;
+    background: var(--g200); transition: background .3s;
+  }
+  .step.active { background: var(--navy); }
+  .step.done { background: var(--success); }
+
+  /* Select */
+  select.form-control { appearance: none; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--g200); border-radius: 99px; }
+
+  @media (max-width: 900px) {
+    .left-panel { display: none; }
+    .right-panel { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="dot-grid"></div>
+  <div class="deco-circle-3"></div>
+
+  <div class="left-logo-row">
+<img src="SVI logo.png" class="logo-box" style="border-radius:50%;object-fit:cover;display:block;">
+<img src="TASS logo.webp" class="logo-box" style="border-radius:50%;object-fit:cover;display:block;">
+    <div class="left-title">
+      <div class="big">San Vicente Institute</div>
+      <div class="small">LEARNING MANAGEMENT SYSTEM</div>
+    </div>
+  </div>
+
+  <div class="left-hero">
+    <h1>Your <em>classroom,</em><br>everywhere you go.</h1>
+    <p>A centralized digital platform for TASS member schools — bringing together lessons, assessments, attendance, and communication in one place.</p>
+    <div class="feature-pills">
+      <div class="feature-pill">
+        <div class="pill-icon"><i class="fa-solid fa-book-open"></i></div>
+        Centralized Teaching & Learning Resources
+      </div>
+      <div class="feature-pill">
+        <div class="pill-icon"><i class="fa-solid fa-file-pen"></i></div>
+        Smart Assessments with Auto-Scoring
+      </div>
+      <div class="feature-pill">
+        <div class="pill-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        Digital Attendance with NF2 Printing
+      </div>
+      <div class="feature-pill">
+        <div class="pill-icon"><i class="fa-solid fa-comments"></i></div>
+        Structured Academic Communication
+      </div>
+    </div>
+  </div>
+
+  <div class="left-footer">
+    © 2026 San Vicente Institute · TASS LMS · All rights reserved.
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="auth-container">
+
+    <!-- ── LOGIN PAGE ── -->
+    <div class="page active" id="page-login">
+      <div class="auth-header">
+        <h2>Welcome</h2>
+        <p>Sign in to your TASS LMS account to continue.</p>
+      </div>
+
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-wrap">
+          <i class="input-icon fa-solid fa-envelope"></i>
+          <input class="form-control" type="email" id="login-email" placeholder="you@svischool.edu.ph"
+            oninput="clearErr('login-email-err')" />
+        </div>
+        <div class="err-text" id="login-email-err"><i class="fa-solid fa-circle-exclamation"></i> Please enter a valid email.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <i class="input-icon fa-solid fa-lock"></i>
+          <input class="form-control" type="password" id="login-pass" placeholder="Enter your password"
+            oninput="clearErr('login-pass-err')" />
+          <button class="eye-toggle" onclick="toggleEye('login-pass',this)" type="button" tabindex="-1">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <div class="err-text" id="login-pass-err"><i class="fa-solid fa-circle-exclamation"></i> Password is required.</div>
+      </div>
+
+      <div class="forgot-row">
+        <label class="checkbox-wrap">
+          <input type="checkbox" />
+          <span>Remember me</span>
+        </label>
+        <button class="link-btn" onclick="showPage('page-forgot')">Forgot password?</button>
+      </div>
+
+      <button class="btn-submit" onclick="doLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+      </button>
+  </div>
+</div>
+
+<script>
+  // ── PAGE SWITCHING ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    // Reset signup step when navigating back
+    if (id === 'page-signup') goStep(1, true);
+  }
+
+  // ── ROLE SELECTION ──
+  let loginRole = 'teacher';
+  let signupRole = 'teacher';
+
+  function selectRole(el, form) {
+    el.closest('.role-selector').querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const role = el.dataset.role;
+    if (form === 'login') loginRole = role;
+    else {
+      signupRole = role;
+      // Show/hide LRN vs Employee ID
+      document.getElementById('lrn-group').style.display = role === 'student' ? 'block' : 'none';
+      document.getElementById('empid-group').style.display = role === 'teacher' ? 'block' : 'none';
+    }
+  }
+
+  // ── EYE TOGGLE ──
+  function toggleEye(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    btn.querySelector('i').className = isPass ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+  }
+
+  // ── ERROR HELPERS ──
+  function showErr(id, msg) {
+    const el = document.getElementById(id);
+    if (msg) el.querySelector('i').nextSibling.textContent = ' ' + msg;
+    el.classList.add('show');
+    const inputId = id.replace('-err','');
+    const inp = document.getElementById(inputId);
+    if (inp) inp.classList.add('error');
+  }
+  function clearErr(id) {
+    document.getElementById(id).classList.remove('show');
+    const inputId = id.replace('-err','');
+    const inp = document.getElementById(inputId);
+    if (inp) inp.classList.remove('error');
+  }
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+
+  // ── PASSWORD STRENGTH ──
+  function checkStrength(pw) {
+    const segs = [document.getElementById('str-1'),document.getElementById('str-2'),document.getElementById('str-3'),document.getElementById('str-4')];
+    const label = document.getElementById('str-label');
+    segs.forEach(s => s.style.background = 'var(--g200)');
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    const colors = ['#d94f4f','#e99b2a','#3a86d4','#22a877'];
+    const labels = ['Weak','Fair','Good','Strong'];
+    for (let i = 0; i < score; i++) segs[i].style.background = colors[score-1];
+    label.textContent = pw.length === 0 ? 'Enter a password' : labels[score-1] || 'Weak';
+    label.style.color = pw.length === 0 ? 'var(--g400)' : colors[score-1];
+  }
+
+  // ── SIGNUP STEPS ──
+  let currentStep = 1;
+  function goStep(n, silent) {
+    // Validate current step before moving forward
+    if (!silent && n > currentStep) {
+      if (!validateStep(currentStep)) return;
+    }
+    currentStep = n;
+    [1,2,3].forEach(i => {
+      const el = document.getElementById('signup-step-'+i);
+      if (el) el.style.display = i === n ? 'block' : 'none';
+      const step = document.getElementById('step-'+i);
+      if (step) {
+        step.classList.remove('active','done');
+        if (i === n) step.classList.add('active');
+        else if (i < n) step.classList.add('done');
+      }
+    });
+    if (n === 3) buildSummary();
+  }
+
+  function validateStep(s) {
+    let ok = true;
+    if (s === 1) {
+      if (!val('su-fname')) { showErr('su-fname-err'); ok = false; }
+      if (!val('su-lname')) { showErr('su-lname-err'); ok = false; }
+      if (!val('su-school')) { showErr('su-school-err'); ok = false; }
+    } else if (s === 2) {
+      if (!isEmail(val('su-email'))) { showErr('su-email-err'); ok = false; }
+      if (signupRole === 'student' && val('su-lrn').length < 12) { showErr('su-lrn-err'); ok = false; }
+      if (signupRole === 'teacher' && !val('su-empid')) { showErr('su-empid-err'); ok = false; }
+      if (val('su-pass').length < 8) { showErr('su-pass-err'); ok = false; }
+      if (val('su-cpass') !== val('su-pass')) { showErr('su-cpass-err', 'Passwords do not match.'); ok = false; }
+    }
+    return ok;
+  }
+
+  function buildSummary() {
+    const el = document.getElementById('summary-content');
+    const rows = [
+      ['Role', signupRole.charAt(0).toUpperCase() + signupRole.slice(1)],
+      ['Name', val('su-fname') + ' ' + val('su-lname')],
+      ['School', val('su-school')],
+      ['Email', val('su-email')],
+    ];
+    if (signupRole === 'teacher') rows.push(['Employee ID', val('su-empid')]);
+    if (signupRole === 'student') rows.push(['LRN', val('su-lrn')]);
+    el.innerHTML = rows.map(r => `
+      <div style="display:flex;gap:10px;">
+        <span style="color:var(--g400);min-width:90px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding-top:2px;">${r[0]}</span>
+        <span style="font-weight:600;">${r[1]}</span>
+      </div>
+    `).join('');
+  }
+
+  // ── LOGIN ──
+  function doLogin() {
+    let ok = true;
+    if (!isEmail(val('login-email'))) { showErr('login-email-err'); ok = false; }
+    if (!val('login-pass')) { showErr('login-pass-err'); ok = false; }
+    if (!ok) return;
+    const btn = document.querySelector('#page-login .btn-submit');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
+      // Redirect to dashboard (for demo, just show alert)
+      alert('✅ Login successful! Redirecting to dashboard...\n\nIn production, this links to the teacher/student dashboard HTML.');
+    }, 1800);
+  }
+
+  // ── SIGN UP ──
+  function doSignup() {
+    if (!document.getElementById('terms-check').checked) {
+      alert('Please accept the Terms of Service to continue.');
+      return;
+    }
+    const btn = document.querySelector('#signup-step-3 .btn-submit:last-of-type');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+    setTimeout(() => {
+      showPage('page-success');
+    }, 1800);
+  }
+
+  // ── FORGOT PASSWORD ──
+  function doForgot() {
+    const email = val('forgot-email');
+    if (!isEmail(email)) { showErr('forgot-email-err'); return; }
+    const btn = document.querySelector('#forgot-form .btn-submit');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+    setTimeout(() => {
+      document.getElementById('forgot-form').style.display = 'none';
+      document.getElementById('forgot-back-row').style.display = 'none';
+      document.getElementById('forgot-sent-email').textContent = email;
+      document.getElementById('forgot-success').style.display = 'block';
+    }, 1500);
+  }
+
+  // Initialize student/teacher-specific fields
+  document.getElementById('lrn-group').style.display = 'none';
+</script>
+</body>
+</html>
